@@ -1,6 +1,4 @@
 <a name="install">&nbsp;</a>
-# Installing GISOO
-
 ## GISOO's Overview
 
 Since GISOO is an integration of COOJA and Simulink, you need to install COOJA and Simulink properly first, and then it is necessary to add the GISOO COOJA plug-in and the GISOO Simulink Library to Simulink. More explanations about these steps can be found in the following steps.
