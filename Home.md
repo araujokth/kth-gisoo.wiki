@@ -1,12 +1,12 @@
 # Table Of Contents
-* [Welcome! Introduction to GISOO](#welcome)
+* [Welcome! Introduction to GISOO](#intro)
 * [Installing GISOO] (#installing)
 * How to use GISOO
 * Examples tutorial
 * Implementation details
 * Frequently Asked Questions
 
-<a name="welcome">&nbsp;</a>
+<a name="intro">&nbsp;</a>
 ## What is GISOO?
 
 GISOO is a virtual testbed for simulation of wireless cyber-physical systems that integrates two state-of-the art simulators, [Simulink](http://www.mathworks.se/products/simulink/) and [COOJA](http://www.contiki-os.org/start.html). GISOO enables users to evaluate actual embedded code for the wireless nodes in realistic cyber-physical experiments, observing the effects of both the control and communication components. In this way, a wide range of communication solutions can be evaluated without developing abstract models of their control-relevant aspects, and changes made to the networking code in simulations is guaranteed to be translated into production code without errors.
