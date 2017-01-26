@@ -1,7 +1,4 @@
-
-
----
-
+<a name="howto">&nbsp;</a>
 # Overview #
 GISOO is an integration of Simulink and COOJA for performing simulation of wireless cyber-physical systems. Thus, each part of the wireless cyber-physical system can be implemented as follows:
   * the **physical system model** is implemented in Simulink.
