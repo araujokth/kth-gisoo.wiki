@@ -1,11 +1,3 @@
-# Table Of Contents
-* [Welcome! Introduction to GISOO](#intro)
-* [Installing GISOO] (#installing)
-* How to use GISOO
-* Examples tutorial
-* Implementation details
-* Frequently Asked Questions
-
 <a name="intro">&nbsp;</a>
 ## What is GISOO?
 
