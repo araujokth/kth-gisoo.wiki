@@ -29,15 +29,15 @@ The installation procedure for COOJA on Windows can be divided into five steps:
 
 These steps are now explained in detail.
 
-**Installing Java Runtime Environment (JRE) and JDK**
+#### Installing Java Runtime Environment (JRE) and JDK
 
 As COOJA is a Java based simulator, Java Runtime Environment (JRE) is necessary. JDK (Java Development Kit) is needed for the next step (Installing [Ant](http://ant.apache.org/)). The JRE and the JDK can be both downloaded from [here](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
-**Installing Ant**
+#### Installing Ant
 
 The build tool Ant, which is a java library and command-line tool, is needed for running COOJA. Ant can be used for this aim and can be downloaded from this [link](http://ant.apache.org/manual/install.html).
 
-**Installing Cygwin and path environmental configuration**
+#### Installing Cygwin and path environmental configuration
 
 This tool is needed for running COOJA on Windows and can be downloaded from here. By using the setup.exe, Cygwin installation will be started. The recommended path for Cygwin is _C:\cygwin_. In the step of selecting packages, it is required to change the installation status of the package named “Devel” to “install”, since it will not be installed by default. The rest of the packages you can leave them as default. Of course, if you have some spare time, you can always install all Cygwin packages.
 
@@ -45,13 +45,13 @@ After installation, the Cygwin binaries path should be added to the PATH environ
 
 `export PATH=$PATH:/bin`
 
-**Installing the MSPGCC (The GCC tool chain for MSP430)**
+#### Installing the MSPGCC (The GCC tool chain for MSP430)
 
 In order to run COOJA, [MSPGCC](http://sourceforge.net/apps/mediawiki/mspgcc/index.php?title=MSPGCC_Wiki) (Tool chain for [MSP430](http://en.wikipedia.org/wiki/TI_MSP430)) is required. You can find the download link of MSPGCC for Windows [here](http://sourceforge.net/apps/mediawiki/mspgcc/index.php?title=Install:windows). After extracting it, you need to add the "/bin" and "/msp430/bin" to the environmental variable in Cygwin by issuing these commands:
 
 `export PATH=$PATH:/cygdrive/c/mspgcc/bin export PATH=$PATH:/cygdrive/c/mspgcc/msp430/bin`
 
-**Downloading Contiki 2.6 and running COOJA in Cygwin**
+#### Downloading Contiki 2.6 and running COOJA in Cygwin
 
 As the last step, please download Contiki 2.6 from [here](http://sourceforge.net/projects/contiki/files/Contiki/). After extracting the downloaded file to desired folder, one is now able to run COOJA. This can be done by running Cygwin, and then navigate to
 
