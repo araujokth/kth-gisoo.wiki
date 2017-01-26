@@ -73,11 +73,11 @@ After verifying the COOJA installation, you are now ready to add GISOO plugin to
 
 `YOUR_CONTIKI_FOLDER/tools/cooja/apps`
 
-2. In the second step you have to download our modified MSPSim.jar from [[here]] and then you should rename the file to the mspsim.jar and substitute this file with the one which exists in your contiki folder in this path:
+2. In the second step you have to download our modified MSPSim.jar from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and then you should rename the file to the mspsim.jar and substitute this file with the one which exists in your contiki folder in this path:
 
 `YOUR_CONTIKI_FOLDER/tools/mspsim`
 
-(This mspsim.jar has been modified to support the DAC communication, also some modification in the cc2420 driver has been done to support 15.4 protocol but if you are not using this protocol you can download this [[mspsim.jar]] which has only modified to support the DAC but with original cc2420 driver and has been tested with Contiki 2.6).
+(This mspsim.jar has been modified to support the DAC communication, also some modification in the cc2420 driver has been done to support 15.4 protocol but if you are not using this protocol you can download this [mspsim.jar](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) which has only modified to support the DAC but with original cc2420 driver and has been tested with Contiki 2.6).
 
 3. In the third step you have to modify the build file in the Cooja folder and add
 
@@ -123,4 +123,4 @@ Note that to be able to run GISOO, you **must** have Simulink installed on your 
 
 ### Adding GISOO Simulink Library to Simulink
 
-You need to download the GISOO Simulink Library folder from [[here]] and add it to you MATLAB path variable. This is done by opening "File/Set path" in MATLAB.
+You need to download the GISOO Simulink Library folder from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and add it to you MATLAB path variable. This is done by opening "File/Set path" in MATLAB.
