@@ -54,6 +54,4 @@ First check if you use the correct version of Cooja or not. (The modified mspsim
 
 The only change that you have made inside the " Bytes to uint32 Convertor" to convert the result from uint32 to int32 (this change is not required when you are using the (u)int16. For this change you should just go inside the " Bytes to uint32 Convertor" block and in the property window of "Sum of Elements" change the "accumulator data type" to the int8.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/FAQ/SignedInt32.jpg'>
-<p>
+![SignedInt32.jpg](https://github.com/araujokth/kth-gisoo/blob/master/images/FAQ/SignedInt32.jpg)
