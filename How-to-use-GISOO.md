@@ -55,6 +55,7 @@ After following these steps, the new simulation environment will be created whic
 <img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/CoojaEnv.png'>
 <p>
 
+<a name="howto_add_mote">&nbsp;</a>
 <h2>Adding motes to the simulation</h2>
 
 After creating the new simulation environment you have to add all the wireless nodes to the simulation. Although COOJA supports different types of nodes and operating systems, we used the Sky Mote (MSP430-based node) and TinyOS in all of our experiments. However, one can simulate nodes using btoh Contiki OS and TinyOS at the same time in COOJA.<br>
