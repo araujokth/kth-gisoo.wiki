@@ -32,27 +32,20 @@ _**Note:** We now present the execution details in a Windows system, however, we
 
 For executing COOJA, open a shell window of Cygwin and navigate to COOJA's directory. In this example, Cygwin has been installed at C:\cygwin  and the Contiki folder which contains COOJA, is located at C:\contiki-2.6. This step is shown in the screenshot below. Finally in the COOJA's folder you should use execute “ant run” command to run COOJA.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/CoojaExecution.png' height='282px' width='837px'>
-<p>
+![CoojaExecution.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/CoojaExecution.png)
 
 ##  Create a new simulation
 To start a new simulation, create a new simulation environment by going to the file menu as shown in the picture:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/NewSimulation.png'> <p>
+![NewSimulation.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/NewSimulation.png)
 
 In the window of new simulation creation, you can select a name for your simulation and select your desired radio medium. You can also select the random seed for your simulation, which should be always the same if you want to perform exactly the same simulation every time. The "Create new simulation" window is shown below:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulation_Start_config.png'>
-<p>
+![Simulation_Start_config.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulation_Start_config.png)
 
 After following these steps, the new simulation environment will be created which will result in the following:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/CoojaEnv.png'>
-<p>
+![CoojaEnv.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/CoojaEnv.png)
 
 <a name="howto_add_mote">&nbsp;</a>
 ## Adding motes to the simulation
@@ -61,9 +54,7 @@ After creating the new simulation environment you have to add all the wireless n
 
 In order to add a new mote to the simulation you can use the Motes menu and navigate to "Motes>Add motes>Create new mote type>Sky mote" as shown in the following image:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/MoteCreation.png'>
-<p>
+![MoteCreation.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/MoteCreation.png)
 
 In the opened window you should follow these steps:
 * Select a name for you mote
@@ -71,15 +62,12 @@ In the opened window you should follow these steps:
 * Create the mote
 
 These steps are shown in the following image:
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/MoteCreationSteps2.png'>
-<p>
+
+![MoteCreationSteps2.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/MoteCreationSteps2.png)
 
 After selecting the "main.exe" and creating the mote, the next window will ask you about the number of desired motes from that application and the location of the motes which by default will be selected randomly.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/MotePositioning.png'>
-<p>
+![MotePositioning.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/MotePositioning.png)
 
 You can repeat this procedure for all nodes and all different applications you would like to simulate.
 
@@ -87,9 +75,7 @@ Finally, after the previous procedure, the virtual mote will be created.
 
 <b>Note that the number which has been appeared on each mote is its mote-id and it has been selected automatically (in-order) which is not configurable by the user</b>. This is important to remember since in many applications each nodes operation will depend on their node-id. <b>For these type of scenarios you should create motes in an order that each mote receive your desired id.</b>
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/CreatedMote2.png'>
-<p>
+![CreatedMote2.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/CreatedMote2.png)
 
 ## Activating the GISOO COOJA Plug-in
 
@@ -97,23 +83,17 @@ In order to connect motes in COOJA to Simulink you need to use the GISOO COOJA p
 
 In order to use this plug-in, when running COOJA for the first time, you need to select and activate the plug-in in the COOJA extension list which you can reach and select in "Setting-> COOJA extensions", as depicted in the next image:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/CoojaExtensionsSetting.png'>
-<p>
+![CoojaExtensionsSetting.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/CoojaExtensionsSetting.png)
 
 ## Executing the GISOO COOJA plug-in
 
 In each wireless node which interfaces with Simulink (reads data from it, or writes data to it), you have to right click on that mote and select "Mote tools Sky -> GISOO COOJA plug-in". <b>This plugin allows the communication between the mote in COOJA and the virtual mote in Simulink.</b> You can see the procedure in the next image:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/SimulinkConnectorSelection.png'>
-<p>
+![SimulinkConnectorSelection.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/SimulinkConnectorSelection.png)
 
 As seen in the previous image, GISOO COOJA plug-in is created for the selected mote. The same node-id is created for both the mote in COOJA and the virtual mote in Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/SimulinkConnectorPlug-in.png'>
-<p>
+![SimulinkConnectorPlug-in.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/SimulinkConnectorPlug-in.png)
 
 ## Simulink setup
 
@@ -121,17 +101,13 @@ To follow these steps it is assumed that the GISOO Simulink Library was added al
 
 Start by creating a new model from MATLAB by going to "File>New>Model", in order to open Simulink. Now in your model window, go to "View>Library Browser" and you should be able to see the GISOO Library and shown in the following image:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/GISOOLib.png'>
-<p>
+![GISOOLib.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/GISOOLib.png)
 
 ### Adding the GISOO Simulink Environment (GSE)</h2>
 
 The first step in order to perform the simulation is to add the "GISOO Simulink Environment" (GSE) block to your simulation environment. This block is the place that allows for GISOO simulations to take place and where the interface between Simulink and COOJA takes place. It will contain all the necessary virtual motes and also handle the synchronization and communication between Simulink and COOJA. The next image shows the GSE block.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/CoojaPlatform.png'>
-<p>
+![CoojaPlatform.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/CoojaPlatform.png)
 
 ### Adding a mote to the GSE
 
@@ -139,25 +115,19 @@ In the next step, the necessary motes are be added inside the GSE block. This ca
 
 Note that on the first attempt to add a mote inside the GSE you may face a message which asks you to disable the link to the library and it should be done by clicking on the "disable" part in the pop-up message, as it has shown in the following picture. If you did not see this message you can just add your mote inside the GSE without any concern.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/LinkDisable.png'>
-<p>
+![LinkDisable.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/LinkDisable.png)
 
 Finally, you should add all the motes which were enabled with GISOO COOJA Plug-in in COOJA to the GSE. Thus, all nodes that need to be in contact with the plant such as wireless sensors or wireless actuators or other motes which interface with computing nodes in Simulink (e.g., through serial communications), such as a controller implemented in Simulink, should be added to the GSE.
 
 After adding all the virtual nodes to this environment, it is necessary to set their node-id by double clicking on them. This number should be set to the same id of their mirror motes in COOJA. As expected, GISOO only allows for a mote in Simulink to communicate with the mote in COOJA if both have the same node-id.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/AddingMote.png'>
-<p>
+![AddingMote.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/AddingMote.png)
 
 ### Adding ADC/DAC connectors
 
 For each node, according to its action you should add the required ADC or DAC connector component. For instance if you have added a mote to operate as a sensor which should measure data on the ADC0 pin (input to the node), then you have to connect the ADC-Connector component to ADC0 input of that mote, or if you want to receive some actuation data on the DAC0 (output of the node), you need to add the DAC connector component on the DAC0 output of your mote. These components and their location is shown in the following picture.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/ADC-DAC-Connectors.png'>
-<p>
+![ADC-DAC-Connectors.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/ADC-DAC-Connectors.png)
 
 ### Adding the plant/physical system model
 
@@ -165,17 +135,13 @@ In the final step, we need to add a physical model of our plant which can be mod
 
 Now in this step the outputs from the GSE should be used as the input for our plant model and the output of the plant model should be used as the input for the "GISOO-Simulation Environment". The following picture shows a simple environment and the interaction between the GSE and the plant model.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/AddingPlant.png'>
-<p>
+![AddingPlant.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/AddingPlant.png)
 
 ## Configuration and running the simulation
 
 After preparing the simulation environment for the very last configuration, you have to setup the Simulink simulation to act in a fix-step instead of variable-step. You can apply this configuration in the "Configuration parameter" window which is accessible from "Simulation->Model Configuration Parameter" and finally change the type in the solver option to the fix-step. Now you can select the size of the sample time which we usually configure to "0.001" s to have an accuracy of one millisecond (1 ms).
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/Simulink/Configuration.png'>
-<p>
+![Configuration.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/Simulink/Configuration.png)
 
 Now that both sides of the simulation environment(COOJA and Simulink) have been configured we are ready to run the simulation. We have to <b>first start the simulation in Simulink and then start the COOJA simulation</b>. In this step first Simulink will start its simulation for very first milliseconds and then it will <b>wait</b> until it receives any incoming data from COOJA. The only important point in this action is that if Simulink cannot receive the message from COOJA in less than few seconds it will consider it as a problem and will go out from the simulation execution loop, so it is necessary to run the COOJA in few second after Simulink.
 
@@ -199,9 +165,7 @@ The aim of this scenario is to create such a system which can stabilize the wate
 
 For this sample, you can download the prepared codes for these motes from [[here]].
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/WaterTanksSystem.png'>
-<p>
+![WaterTanksSystem.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/WaterTanksSystem.png)
 
 In order to create such a system in GISOO we have to:
 * Create all the nodes in COOJA
@@ -219,34 +183,24 @@ In the first step we have to create a simulation with four nodes, as it is shown
 
 After adding these nodes, since the sensor should sense the water levels from the plant and the actuator should be able to actuate the plant, both of them should be connected to Simulink. It is then needed to activate the "GISOO COOJA Plug-in" for both of these nodes.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/SimpleTanks_Cooja.png'>
-<p>
+![SimpleTanks_Cooja.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/SimpleTanks_Cooja.png)
 
 In the next step, you have to create a Simulink model, add a GSE block and add two sky node blocks from the GISOO library. Tese node blocks are the mirror nodes for the Sensor and Actuator in COOJA. Thus, they must have the same node id as the nodes in COOJA. This step is shown in the next figure.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/SimpleTanks_CoojaPlatform2.png'>
-<p>
+![SimpleTanks_CoojaPlatform2.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/SimpleTanks_CoojaPlatform2.png)
 
 In order to create a model of the plant we can use the "Discrete State-Space(Plant)". For this aim we can write a MATLAB script and add it to the "initFcn" of callbacks in the Model properties.
 
 The required MATLAB script (Simulink model) for this experiment can be downloaded from [[here]].
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/SimpleTanks_Simulink.png'>
-<p>
+![SimpleTanks_Simulink.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/SimpleTanks_Simulink.png)
 
 Finally, the simulation environment is ready and you can run the simulation by running Simulink first, followed by starting COOJA.
 
 Although you can save all data from Simulink or COOJA for further analyzes, you may also monitor online the signals in both simulators. The next two figures show the changes in the water levels and actuation values during the experiments happening online.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/WaterLevels.png'>
-<p>
+![WaterLevels.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/WaterLevels.png)
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/how_to_use_GISOO/helloworld/ActuationVslues.png'>
-<p>
+![ActuationVslues.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/ActuationVslues.png)
 
 You can download all of the required codes (node codes, plant script, and Simulink model) from [[here]]. Then you just need to create the COOJA simulation and run the simulation!
