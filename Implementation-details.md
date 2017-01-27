@@ -2,9 +2,7 @@
 <b>GISOO</b> stands for <b>G</b>raphical <b>I</b>ntegration of <b>S</b>imulink snd C<b>OO</b>ja and as the name represent each simulation in GISOO should be consist of the combination of two simulations, one in Cooja and another one in Simulink which are synchronous together with the possibility of data communication.
 In fact all the wireless system (which also can contain the controller) will be simulated in the Cooja and the plant will be simulated in Simulink, and whenever simulated system in Cooja needs to measure some variables in plant or actuate some actuators there, the sensor or actuator mote in Cooja will send the request for sensor value or send the actuation data to their mirror sensor or actuator in the Simulink model which are in contact with the plant model and can receive the requested sensor data or apply the actuation value. The following picture show the genera view of the the GISOO which can show the mirror motes in Cooja and Simulink and the location of the motes in the relation with the plant. (The following picture shows the situation that the controller located in one of the motes, but it is also possible to locate the controller in a PC)
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/DesignedModel.png' height='682px' width='637px'>
-<p>
+![DesignedModel.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/DesignedModel.png)
 
 In order to have the mentioned system worked, we needs to be able to have a proper data communication and also both systems should work synchronously. So the main facts to create GISOO are providing a proper data communication system and accurate synchronization. The following sections will explain the details of designed and implemented parts to achieve these goals. Since the data communication is also used for the synchronization, firstly we need to understand the data communication details.
 
@@ -12,15 +10,11 @@ In order to have the mentioned system worked, we needs to be able to have a prop
 # Data Communication
 In the first step to prepare the simulation in GISOO we need to add all the wireless motes to the Cooja environment and then in the next step we need to activate the provided GISOO-plug-in in Cooja (GISOO-Simulink plugin) to handle the data communication and synchronization for GISOO. This plug-in will create a UDP port which the port number is equal to "18000+Mote-id" and it will listen on this port to receive the data from Simulink which are related to this mote. It means that each mote in Cooja will have its own specific UDP port to receive data.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/Cooja_Mote_PortNumber.png'>
-<p>
+![Cooja_Mote_PortNumber.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/Cooja_Mote_PortNumber.png)
 
-On the other side Simulink model has different situation and all the Model will receive data from one predefined UDP port which by default is port number 55555. This means that all the data which should be received by Simulink or even a specific part of Simulink model, should be sent to this port.
+On the other side, Simulink model has a different situation and all the Model will receive data from one predefined UDP port which by default is port number 55555. This means that all the data which should be received by Simulink or even a specific part of Simulink model should be sent to this port.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/SimulinkReceivePortnumber.png' height='682px' width='737px'>
-<p>
+![SimulinkReceivePortnumber.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/SimulinkReceivePortnumber.png)
 
 ## Simulation procedure
 
@@ -54,9 +48,7 @@ and considered pin-ids are:
 
 The following picture shows a schema of the designed message structure for GISOO.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/MSGStructure.png'>
-<p>
+![MSGStructure.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/MSGStructure.png)
 
 # Synchronization
 Another important factor for GISOO, is its accurate synchronization system. In GISOO as it has been mentioned, the Cooja will control the simulation time and for this reason Cooja will run its simulation until the moment that a mote in Cooja needs to send or receive some data to/from Simulink. In this moment the GISOO plugin in Cooja for that mote will create a message and send it to Simulink which contain the accurate time of simulation in Cooja (in millisecond). As soon as the plug-in send the message, it will pause the simulation in that moment to receive a reply from Simulink. This reply can be a sensor value or serial data or an acknowledgement, but receiving a data is important otherwise the Cooja will not continue its Simulation.
@@ -88,47 +80,37 @@ protected int adcRequestSender(byte[] message, DatagramSocket dgSocket) {
     }
 ```
 
-On the other side the Simulink is in the pause mode from the beginning and it will wait until it receives a message from Cooja. As soon as it receive a message, it will extract the time of simulation in Cooja and then it will continue the Simulation until it reach the Simulation time in Cooja and then send back the requested data or apply the actuation data in that moment. The time duration between two messages is the duration that Simulink can run the simulation independent of the simulation in Cooja and since normally Simulink is much faster than Cooja, the Simulink can catch the simulation time in Cooja in very short period of time.(It will depend on the complexity of the plant model in Simulink).
+On the other side the Simulink is in the pause mode from the beginning and it will wait until it receives a message from Cooja. As soon as it receives a message, it will extract the time of simulation in Cooja and then it will continue the Simulation until it reaches the Simulation time in Cooja and then send back the requested data or apply the actuation data in that moment. The time duration between two messages is the duration that Simulink can run the simulation independent of the simulation in Cooja and since normally Simulink is much faster than Cooja, the Simulink can catch the simulation time in Cooja in very short period of time.(It will depend on the complexity of the plant model in Simulink).
 The following picture shows the combination of Synchronization and message communication in GISOO.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/MSGTimeLine.png' height='782px'>
-<p>
+![MSGTimeLine.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/MSGTimeLine.png)
 
-The most important point which has been achieved in the result of the designed data communication system is that Since, both of the Simulink and Cooja will be completely frozen during the communication procedure, the delay of communication between Simulink and **Cooja will not** affect the result of simulation.
+The most important point which has been achieved in the result of the designed data communication system is that Since, both of the Simulink and Cooja will be completely frozen during the communication procedure, the delay of communication between Simulink and **Cooja will not** affect the result of the simulation.
 
 # GISOO Simulink Library
-GISOO uses its specific Simulink library and this part will explain about the details of designed system for achieving the proper functionality in simulation.
+GISOO uses its specific Simulink library and this part will explain the details of designed system for achieving the proper functionality in simulation.
 
 ## GISOO Simulation Environment
 
 GISOO-Simulink-library contains a main block to handle both of the synchronization and the data communication (receiving the data in Simulink) which known as "GISOO-Simulation Environment". This block Simulate the Cooja environment and its motes inside the Simulink, and also if we needed to implement the controller model inside the Simulink, it should be added inside this block. The plant model should be located out of this block. More explanation and examples can be find in [[here]] and [[here]].
-"GISOO-Simulation Environment" block is a do-while block which can pause the simulation of the plant model "while" it has not receive a new time from Cooja and "do" continue the simulation of the plant model when it receive a new simulation time from Cooja.
+"GISOO-Simulation Environment" block is a do-while block which can pause the simulation of the plant model "while" it has not received a new time from Cooja and "do" continue the simulation of the plant model when it receives a new simulation time from Cooja.
 
 This block also should be able to continuously receive the message from Cooja and for this aim we add additional parts which can handle the receiving the data.
 The following picture shows the "GISOO_Simulation_Environment" block.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/GISOO_Simulation_Environment.png'>
-<p>
+![GISOO_Simulation_Environment.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/GISOO_Simulation_Environment.png)
 
 Inside the "GISOO_Simulation_Environment" has been shown in the following picture. As it has been shown, it contains a GISOO-Simulink plugin block which is responsible for receiving the data from Cooja and also it will synchronize the Simulink with Cooja. The other block is "SynchronizerLoop" which just control the do while loop in Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/CoojaConnector.png'>
-<p>
+![CoojaConnector.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/CoojaConnector.png)
 
 The next picture shows the entire of the "GISOO-Simulink plugin". As it has been marked in the picture This block will receive messages from Cooja and extract the Simulation-Time, mote-pin-id, uValue and, Serial data and also compare the Simulation time in Simulink with the Simulation time in Cooja and if Simulink is behind, it will continue the simulation to reach the proper time. The three blocks in the top right side of the picture shows the maximum number of the iteration that the while loop will do. This number will config the maximum time that Simulink can wait to receive a message from Cooja and if Simulink does not receive any message in this duration will consider it as a result of a problem in communication with Cooja, and to avoid the infinitive simulation loop, the stop block will stop the Simulink Simulation which will show a message on the screen. (If in the scenario you need bigger time intervals to receive messages from Cooja, you can increase the default value of this block, which is 300000 in the following figure.)
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/Inside_GISOO_Simulation_Env.png'>
-<p>
+![Inside_GISOO_Simulation_Env.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/Inside_GISOO_Simulation_Env.png)
 
-The Following picture shows the message created by Stop block when it could not receive a message from Cooja before it reach the maximum number of its iteration.
+The Following picture shows the message created by Stop block when it could not receive a message from Cooja before it reaches the maximum number of its iteration.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/SimulationStop.png'>
-<p>
+![SimulationStop.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/SimulationStop.png)
 
 <a name="skymote">&nbsp;</a>
 ## Sky-Mote
@@ -158,8 +140,6 @@ In the second comparison, first the value of mote-id will be extracted from mote
 Finally the last filter will check if the time of simulation in Simulink is exactly the same as the time of the simulation in Cooja which we had received in the received message or not. This step will also be achieved by performing a logical AND between the results of the second filter and the received boolean value from GISOO-Simulink plugin(IsTimeCorrect) and creates the third and the last filter that has been shown in yellow in the picture. Only the data which could pass all these layers of the filters can activate the proper action block which will perform the ADC reading or applying the DAC value or receiving the serial data or sending the serial data.
 Since we always used the ADC0 and ADC1 we just use them and we terminate the rest of the ADCs in our block model. But they can be used in the case of need. (ADC5 should be active but not used because of some unstudied problem in Cooja.)
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/implementation_details/Mote.png'>
-<p>
+![Mote.png](/araujokth/kth-gisoo/blob/master/images/implementation_details/Mote.png)
 
-The only action which needs extra procedure is the sending out of the serial-data. Since when we want to send the data to the serial port of a mote, we should create a complete serial message including its header, payload (serial data) and footer, in this model also we have pass the serial data from a specific designed block to create a serial message.(The block has been shown in light blue in the previous figure) The structure of serial message can be found in <a href='http://tinyos.cvs.sourceforge.net/viewvc/tinyos/tinyos-2.x/doc/html/tep113.html'>TEP 113</a>. But it should be mentioned that the two bytes of CRC should be created over P to end of the payload. (Not over S until end of the payload  as it has mentioned at the end of the TEP-113)
+The only action which needs extra procedure is the sending out of the serial-data. Since when we want to send the data to the serial port of a mote, we should create a complete serial message including its header, payload (serial data) and footer, in this model also we have passed the serial data from a specifically designed block to create a serial message.(The block has been shown in light blue in the previous figure) The structure of serial message can be found in <a href='http://tinyos.cvs.sourceforge.net/viewvc/tinyos/tinyos-2.x/doc/html/tep113.html'>TEP 113</a>. But it should be mentioned that the two bytes of CRC should be created over P to end of the payload. (Not over S until end of the payload  as it has mentioned at the end of the TEP-113)
