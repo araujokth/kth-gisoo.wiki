@@ -18,51 +18,41 @@ More explanation about TinyOS and its commands can be found in the [TinyOS tutor
 After compiling the ADCReader code, you should run a new simulation in Cooja and create a new mote in that simulation environment by using the main.exe file of ADCReader which will be created in the build folder after its compilation. More details about adding mote in Cooja has been explained [here](/araujokth/kth-gisoo/wiki/#wiki-How-to-use-GISOO). Finally you should activated the "GISOO-Simulink plugin" for the created mote.
 In the next step you have to download the Simulink model and then GISOO simulation is ready. This Simulink model will generate different values by using the sin function, to be read as the ADC value bye the mote. The following figure shows the simulation environment in the Cooja and Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/adcreader/ADCReader.png'>
-<p>
+![ADCReader.png](/araujokth/kth-gisoo/blob/master/images/samples/adcreader/ADCReader.png)
 
 As it has been shown in the previous picture after running the simulation the Leds will blink according to the data which it could be read in the ADC0.
 The following picture shows inside of the "GISOO-Simulation Environment" in the Simulink model, which contains one mote with two incomes, one for ADC0 and another one for ADC1.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/adcreader/ADCReader_CoojaPlatform.png'>
-<p>
+![ADCReader_CoojaPlatform.png](/araujokth/kth-gisoo/blob/master/images/samples/adcreader/ADCReader_CoojaPlatform.png)
 
 #### ADC data transmission in GISOO - Using Contiki
 Contiki codes and Simulink Model can be reached: [[here]]
 
-In order to provide an example for the ADC communication in Contiki we used the example which were available in <a href='http://stackoverflow.com/questions/21047965/how-to-read-temperature-humidity-and-light-measures-with-contiki-os'>this page</a>.
+In order to provide an example for the ADC communication in Contiki we used the example which was available in <a href='http://stackoverflow.com/questions/21047965/how-to-read-temperature-humidity-and-light-measures-with-contiki-os'>this page</a>.
 Since this code tries to read ADC data from ADC4 instead of ADC0 or ADC1 which has been used in the other examples, we modified the mote block in Simulink library to activate ADC4 as well. You can see the mote block modification in the following picture.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/adcreader/ADC4.png'>
-<p>
+![ADC4.png](/araujokth/kth-gisoo/blob/master/images/samples/adcreader/ADC4.png)
 
-For using the Contiki code in COOJA, you have to brows and insert the C code and compile it in Cooja or you can use the provided "Onlinelight.sky" which is the result of compilation.
+For using the Contiki code in COOJA, you have to browse and insert the C code and compile it in Cooja or you can use the provided "Onlinelight.sky" which is the result of compilation.
 the final simulation scenario should be like this:
 
 ### DAC data transmission in GISOO
 TinyOS codes and Simulink Model can be reached: [[here]]
 
-This example shows a simple DAC communication and similar to the previous example, you can download the provided TinyOS code and Simulink model for this example. The provided TinyOS code (DACWriter) will write a counter value on the DAC0 of the mote and whenever the DAC value is written the Led2 will toggle. Following picture shows the Simulink and Cooja environment together.
+This example shows a simple DAC communication and similar to the previous example, you can download the provided TinyOS code and Simulink model for this example. The provided TinyOS code (DACWriter) will write a counter value on the DAC0 of the mote and whenever the DAC value is written the Led2 will toggle. The following picture shows the Simulink and Cooja environment together.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/dacwriter/DACWriter.png'>
-<p>
+![DACWriter.png](/araujokth/kth-gisoo/blob/master/images/samples/dacwriter/DACWriter.png)
 
 As the previous picture shows the mote generate the counter values and send it over the DAC0. For each DAC value the led2 toggled. On the other side the Simulink will receive this value and show it in the scope.
 The following picture shows the amount of the received counter values in the Simulink on the right side and inside of the "GISOO-Simulation Environment" on the left side.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/dacwriter/DACWriter_CoojaPlatform.png'>
-<p>
+![DACWriter_CoojaPlatform.png](/araujokth/kth-gisoo/blob/master/images/samples/dacwriter/DACWriter_CoojaPlatform.png)
 
 <a name="example_serialcomm">&nbsp;</a>
 ###  Serial Communication
-More over to the ADC and DAC, GISOO also support the serial Communication between Simulink and Cooja. The designed procedure in GISOO can provide two types of serial communication in its scenarios.
+Moreover to the ADC and DAC, GISOO also supports the serial Communication between Simulink and Cooja. The designed procedure in GISOO can provide two types of serial communication in its scenarios.
 
-* Mote in Cooja send data via serial port to the Simulink, without expecting to receive data from Serial port.
+* Mote in Cooja sends data via serial port to the Simulink, without expecting to receive data from serial port.
 * Mote In Cooja send data via serial to the Simulink and it expects to receive a reply serial data from Simulink after a specific amount of time.
 
 The next two examples explain each of these methods in details.
@@ -75,7 +65,7 @@ The original TestSerial application sends a counter value on the serial port eve
 To use this application in GISOO as an example for serial communication, we need to modify it and understanding these modification required to understand the message structure for the serial communication in GISOO which will be explained in below:
 
 <h5>Message structure for the serial communication in GISOO</h5>
-The details of designed messages structure for data transmission between Simulink and Cooja in GISOO has been explained in [[Data Communication]]. But in very short, to understand this part, we should know that, GISOO has been designed so that for serial communication between Cooja and Simulink the serial data should have 16 bytes structure (The data structure that you define in TinyOS code of your mote to be sent or received via serial should have 16 bytes). It means that the serial data can not be longer than 16 bytes (if you need to communicate more than 16 bytes you should divide it to different messages) or also if your message is smaller than 16 byte you still have to define 16 byte data structure but you can leave the unneeded parts, empty.
+The details of designed messages structure for data transmission between Simulink and Cooja in GISOO has been explained in [[Data Communication]]. But in very short, to understand this part, we should know that, GISOO has been designed so that for serial communication between Cooja and Simulink the serial data should have 16 bytes structure (The data structure that you define in TinyOS code of your mote to be sent or received via serial should have 16 bytes). It means that the serial data can not be longer than 16 bytes (if you need to communicate more than 16 bytes you should divide it to different messages) or also if your message is smaller than 16 byte you still have to define 16 bytes data structure but you can leave the unneeded parts, empty.
 
 For this example in order to adapt the "testserial" application with the required message structure, we changed the data structure of the counter message to make it in a 16 bytes structure. In the defined code for this scenario, in the "TestSerial.h" the serial message data contains 16 bytes as it has been shown in the following:
 
@@ -85,29 +75,23 @@ typedef nx_struct test_serial_msg {
     nx_uint16_t counter2[7];   //Added to the original structure to convert it to a 16 bytes structure.
 } test_serial_msg_t;
 ```
-We also removed the java application which were not needed in this scenario and modified the make-file.<br>
-The following figure shows the implemented scenario in GISOO. In this scenario the virtual mote in Cooja will generate a counter value periodically and send it to its mirror mote in Simulink. Then the mirror mote extract the counter value from the received serial message and show it in a scope.
+We also removed the java application which was not needed in this scenario and modified the make-file.<br>
+The following figure shows the implemented scenario in GISOO. In this scenario the virtual mote in Cooja will generate a counter value periodically and send it to its mirror mote in Simulink. Then the mirror mote extracts the counter value from the received serial message and shows it in a scope.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SerialComm_OneWay.png'>
-<p>
+![SerialComm_OneWay.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SerialComm_OneWay.png)
 
-Following picture shows inside of the "GISOO-Simulation Environment" block in left and the scope of counter valued in right.
+The following picture shows inside of the "GISOO-Simulation Environment" block in left and the scope of counter valued in right.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SerialComm_OneWay_Result.png'>
-<p>
+![SerialComm_OneWay_Result.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SerialComm_OneWay_Result.png)
 
 <h4>Two Ways Serial Communication</h4>
 TinyOS codes and Simulink Model can be reached: [[here]]
 
-As it has been mentioned, another supported type of the serial communication in GISOO, is two ways communication. In this method first, the virtual mote in Cooja will send a serial message to its mirror mote in Simulink and will request for receiving a serial message as reply after specific amount of time. This example explains the required details for this type of serial communication. The TinyOS code that we used for this example is the the "testSerial" application, the same as we used in the previous example. But in this example the serial messages will pass a circle from Cooja to Simulink and then from Simulink back to Cooja. In this Scenario the virtual mote in Cooja first will send a counter value via the serial data to its mirror mote in Simulink but it also will request to receive a serial message in 1 ms after the sending the message. On the other side in the Simulink the mirror mote will receive the serial message and extract the counter value, but again will send the received counter value via another serial message to the mote in Cooja; and in the result the virtual mote in Cooja will show the last three bits of the received counter value by its Leds.
+As it has been mentioned, another supported type of the serial communication in GISOO, is two ways communication. In this method first, the virtual mote in Cooja will send a serial message to its mirror mote in Simulink and will request for receiving a serial message as reply after a specific amount of time. This example explains the required details for this type of serial communication. The TinyOS code that we used for this example is the "testSerial" application, the same as we used in the previous example. But in this example the serial messages will pass a circle from Cooja to Simulink and then from Simulink back to Cooja. In this scenario the virtual mote in Cooja first will send a counter value via the serial data to its mirror mote in Simulink but it also will request to receive a serial message in 1 ms after the sending the message. On the other side in the Simulink the mirror mote will receive the serial message and extract the counter value, but again will send the received counter value via another serial message to the mote in Cooja; and in the result the virtual mote in Cooja will show the last three bits of the received counter value by its Leds.
 
 But in order to receive a serial message back, in Cooja we should select the provided check-box in the GISOO plug-in which will specify the require of receiving the serial message after a specific amount of time which should be mentioned in provided text-box. The general view of the simulated scenario and mentioned check-box in the GISOO-Simulink plugin has been shown in the following figure. It also shows the mote's leds which blink in result of receiving a serial message back from Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SerialComm_TwoWays2.png'>
-<p>
+![SerialComm_TwoWays2.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SerialComm_TwoWays2.png)
 
 The following picture shows the inside of the "GISOO-Simulation Environment" block in the Simulink model. As you can see the counter value from received serial message will be sent back via the serial port to the mote in Cooja. But there are two important points in this model which worth to be mentioned.
 
@@ -130,7 +114,7 @@ enum {
 #endif
 ```
 
-The other important point, is about the "AM_TEST_SERIAL_MSG" value which is 6 in this sample. This value has been used in the "ModifiedTestSerialAppC" as it has been shown in the following:
+The other important point is about the "AM_TEST_SERIAL_MSG" value which is 6 in this sample. This value has been used in the "ModifiedTestSerialAppC" as it has been shown in the following:
 
 ```
 components SerialActiveMessageC as AM;
@@ -143,9 +127,7 @@ App.AMSend -&gt; AM.AMSend[AM_TEST_SERIAL_MSG];
 
 This Value will act similar to the port number for the serial message and specify this message belongs to which application. This point is important when we want to send a serial message from Simulink to Cooja because this value should be the same with its corresponding value in the generated serial message in Simulink, otherwise the generated message will be discarded in the mote. So for this aim in the mote parameter in Simulink, there is a value of "Serial Packet Type" which should be set to the same value of AM_TEST_SERIAL_MSG in this sample (6 in this scenario).
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SerialComm_TwoWays_CoojaPlatform.png'>
-<p>
+![SerialComm_TwoWays_CoojaPlatform.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SerialComm_TwoWays_CoojaPlatform.png)
 
 <h4>How to add serial communication in your TinyOS code</h4>
 This section is not completely related to GISOO and how it works, but it explains how to add the serial communication in part of your own TinyOS code.
@@ -197,7 +179,6 @@ Now you should wire some new components in your application. The following part 
 ```
 
 You should also declare these variable at the beginning of the implementation part:
-
 
 ``` c
 // Required variables for serial communication
@@ -257,23 +238,17 @@ Most of the real scenarios are not only a simple sensor or actuator but they are
 
 One of the simplest mixed scenario is only made of combination of ADC and DAC. The schematic of this environment has been shown in the following picture.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/advancescenarios/ADCDACComm.png' height='250px' width='250px'>
-<p>
+![ADCDACComm.png](/araujokth/kth-gisoo/blob/master/images/samples/advancescenarios/ADCDACComm.png)
 
 In these types of scenarios the sensor in Cooja will sense the required sensing data from the plant model in Simulink and after passing some relays and doing some controlling calculation in some other motes, the actuation data will be sent via DAC communication to the plant model. The above model can also be considered as the model of simulation environment in Simulink which shows the relation between mote blocks in the "GISOO-Simulation Environment" and the plant model. One example of this type of scenarios is the Water-tanks scenario with the controller in one mote which has been explained as a [[Simple Scenario]] in [[How to Use GISOO]]".
 
 The other type of scenario is which we locate the Controller inside a PC instead of one mote (in the need of powerful computation resource). Sensor will sense the sensing data from plant model and pass it to a Base-Station mote. Base-Station will send the data to the PC (for instance a controller model in Simulink) Which has shown as CPU block. Finally this CPU block will calculate the actuation value and send it directly to the plant model.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/advancescenarios/SerialType1.png' height='250px' width='250px'>
-<p>
+![SerialType1.png](/araujokth/kth-gisoo/blob/master/images/samples/advancescenarios/SerialType1.png)
 
 The other type of scenarios, is similar to the previous one and the base station will send the sensor data to the CPU block in the PC (or Simulink controller model) but in these scenarios the CPU block will send back the calculated actuation data as a reply to the Base-Station and Base-Station will forward it to the actuator mote inside the Cooja. Then the actuator will send the actuation value via a DAC message to the plant model in the Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/advancescenarios/SerialType2.png' height='250px' width='250px'>
-<p>
+![SerialType2.png](/araujokth/kth-gisoo/blob/master/images/samples/advancescenarios/SerialType2.png)
 
 This type of scenario is useful to simulate those systems with the need of powerful processing resource as a controller and also exist of actuation motes. In this situation the "Base-Station" application will act as a gateway that can be used to transfer our collected data to a PC where the controlling computation will be done and then sending back the results to the wireless system in Cooja.<br>
 To show the usage of this model we modified the water tank scenario so that the controller will be located on a PC instead of one mote (As it was in the simple example). The new controller is a Simulink model and will receive the serial data from base station and send back the actuation data to the Cooja. The details about this system had been explained in the following section.
@@ -283,9 +258,7 @@ TinyOS codes and Simulink Model can be reached: [[here]]
 
 In the section, [[How to use GISOO]] we introduced the double-tank system as a, [[simple scenario]]". In this section we explain the same simulation scenario but by locating the control process on a PC instead of a mote. The following picture shows both scenarios with controller in a mote or in a PC.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SimpleScenarioMix.png'>
-<p>
+![SimpleScenarioMix.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SimpleScenarioMix.png)
 
 In order to simulate the scenario with the controller in PC first we should create all of our motes in Cooja. so four motes should be created: one Sensor, one relay, one Base-Station and, one actuator. You can download the TinyOS code for the motes and Simulink Model from: [[here]]. These codes are exactly the same code as those we had for our simple scenario with the new message structure for the sensor and actuator and also instead of a code for controller we have a modified code for base-station which send the radio messages to the actuator instead of broadcast which will be explained in the following.
 
@@ -353,21 +326,17 @@ After preparing our TinyOS codes we have to create all the motes in Cooja. It ha
 
 So we have to create the motes with the mentioned id but instead of Coordinator (Controller) we have to create our base-station. After creating, for those motes which need to be connected to the plant or PC(for controlling purposes) we have to activate the "GISOO-Simulink plugin". In this scenario sensor needs to sense the water level from the plant, the actuator should be able to send the actuation value to the plant, and also base-Station should be able to transfer the serial data to the controller model in the PC and receive the results back from that model. As it has shown the "GISOO-Simulink plugin" has been activated for these motes.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SerialCommunication.png'>
-<p>
+![SerialCommunication.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SerialCommunication.png)
 
 The important point about this scenario is the serial communication which will be performed by using the Base-Station. As it has been mentioned, GISOO supports two type of serial communication in its scenarios.
 
 * Mote in Cooja send data via serial to the Simulink without expecting to receive data from Serial. (In these types of scenarios The "GISOO-Simulink plugin" will automatically forward the motes serial data to it mirror motes in Simulink)
 
-*Mote In Cooja send data via serial to the Simulink and it expects to receive a reply serial data from Simulink after a specific amount of time. (In these types of scenarios you have to specify the necessity of receiving the serial reply by selecting the check-box in the "GISOO-Simulink plugin" and also mentioning the specific amount of in the provided text-box.) As you can see in the above picture the check-box of the plug-in for the base-station has been ticked and it expect to receive the reply 1 millisecond (default value) after the serial data has been sent via the serial to Simulink.
+*Mote In Cooja send data via serial to the Simulink and it expects to receive a reply serial data from Simulink after a specific amount of time. (In these types of scenarios you have to specify the necessity of receiving the serial reply by selecting the check-box in the "GISOO-Simulink plugin" and also mentioning the specific amount of in the provided text-box.) As you can see in the above picture the check-box of the plug-in for the base-station has been ticked and it expects to receive the reply 1 millisecond (default value) after the serial data has been sent via the serial to Simulink.
 
 Like all other scenarios in GISOO the other side of simulation should be designed in Simulink. In the Simulink part, the location of plant and the "GISOO-Simulation Environment" are exactly the same as the simple scenario without serial communication, which has been shown in the following picture.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/SimulationModelForSerialCommunication.png' height='450px' width='650px'>
-<p>
+![SimulationModelForSerialCommunication.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/SimulationModelForSerialCommunication.png)
 
 The main difference between this scenario and the simple scenario without serial communication is inside the "GISOO-Simulation Environment". As it has shown in the following picture, in this scenario we have to add another mote as base-Station to the Simulation Environment which receives the serial data from its mirror mote in Cooja and forward the data to controller model which will calculate the actuation value according to its input and finally it will send the calculated to the base-Station in order to forward the value to the actuator.
 
@@ -383,23 +352,19 @@ After generating the water level values, we have to use these values as the inpu
 
 The Following picture shows the structure of the "GISOO-Simulation Environment" for this scenario. The important point that should never be mistaken is the location of the controller model. This model should always be located inside the "GISOO-Simulation Environment". The outside of the "GISOO-Simulation Environment" is our <b>physical environment or Plant</b> and the controller model is not part of the plant!
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/serialcommunication/inside_CoojaPlatform_SerialCommunication.png'>
-<p>
+![inside_CoojaPlatform_SerialCommunication.png](/araujokth/kth-gisoo/blob/master/images/samples/serialcommunication/inside_CoojaPlatform_SerialCommunication.png)
 
 ### CTP Routing protocol and multiple tanks scenario
 TinyOS codes and Simulink Model can be reached: [[here]]
 
 This section will explain an advanced version of previous water-tank scenario with some interesting specification. The main important characteristic of this sample has laid on the routing layer but in overall the main specification of this sample can be listed like this:
 * Using, [CTP](http://sing.stanford.edu/gnawali/ctp/) as a routing protocol in a scenario and simulate it in the GISOO.
-* Creating a scenario with several numbers of motes and different connections between Simulink an Cooja.
+* Creating a scenario with several numbers of motes and different connections between Simulink and Cooja.
 * Creating a single simulation containing several plants.
 
 In this scenario we simulate a water tank laboratory which contains 10 different double tanks and all of them will work in parallel and be controlled by the single central controller. In fact this is a simulation of our water tank laboratory environment at KTH which has been shown in the following picture:
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/CTP/KTH_WaterTanks_Lab.jpg' height='500px'>
-<p>
+![KTH_WaterTanks_Lab.jpg](/araujokth/kth-gisoo/blob/master/images/samples/CTP/KTH_WaterTanks_Lab.jpg)
 
 In this scenario since we have 10 sets of double tanks, we will need 10 motes to receive the sensor data from each set, 10 actuators that can actuate the motor in each set separately, 1 mote as a central controller and 17 relays to forward the sensor data to the central controller. In this scenario mote-ids 1 - 10 are sensors, 21 - 30 are actuators, controller is with mote-id 41 and relays are 42 - 58.
 
@@ -407,20 +372,14 @@ On the other hand in order to use CTP as dynamic routing protocol between sensor
 
 Finally the created scenario in Cooja looks like the following picture. The GISOO plug-in ("GISOO-Simulink plugin") become activated for all the sensors and actuators. The picture also shows the "Radio messages" logger which can be activated from "Tools" menu. This is one of the great plug-ins in Cooja which shows all the radio messages during the simulation with complete details.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/CTP/Cooja_LargeScenario.png'>
-<p>
+![Cooja_LargeScenario.png](/araujokth/kth-gisoo/blob/master/images/samples/CTP/Cooja_LargeScenario.png)
 
 The GISOO environment in Simulink contains of One "GISOO-Simulation Environment" and 10 separate plant that each of them act as one set of double tank. The following picture shows the GISOO environment in Simulink.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/CTP/Simulink_LargeScenario.png'>
-<p>
+![Simulink_LargeScenario.png](/araujokth/kth-gisoo/blob/master/images/samples/CTP/Simulink_LargeScenario.png)
 
 Inside the "GISOO-Simulation Environment" block in Simulink, we added one mote in mirror of each sensor and actuator in the Cooja. It is necessary to emphasize that a mirror mote is a mote with the same mote-id in the other environment.
 
-<p align='center'>
-<img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/CTP/CoojaPaltform_LargeScenario.png'>
-<p>
+![CoojaPaltform_LargeScenario.png](/araujokth/kth-gisoo/blob/master/images/samples/CTP/CoojaPaltform_LargeScenario.png)
 
 Results for this scenario and some other similar scenarios which contain the interference or mote removal has been explained in our paper: [GISOO: a virtual testbed for wireless cyber-physical systems](http://people.kth.se/~araujo/publications/GISOO_IECON13.pdf)".
