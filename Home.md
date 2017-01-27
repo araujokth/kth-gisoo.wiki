@@ -9,7 +9,5 @@ You can find the installation guide and how to use GISOO. Examples are provided,
 
 GISOO's examples are currently developed for TinyOS and telosb, tmote sky or CM5000 nodes, which all have an [MSP430 uC](http://www.ti.com/lsds/ti/microcontroller/16-bit_msp430/overview.page?DCMP=MCU_other&HQS=msp430) and a [CC2420](http://www.ti.com/product/cc2420) radio. However, through COOJA, GISOO can support many other platforms. GISOO also supports the most popular wireless sensor networks operating systems: [TinyOS](http://www.tinyos.net/) and [Contiki OS](http://www.contiki-os.org/start.html). However, we are still working on developing our examples to Contiki OS.
 
-## Help and suggestions?
 
-You are welcome to contact **Behdad Aminian** (behdad@kth.se) and **José Araújo** (araujo@kth.se) if you have any doubts, need help with GISOO or you have any suggestions to improve it!
 
