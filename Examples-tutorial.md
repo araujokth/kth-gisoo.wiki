@@ -58,6 +58,7 @@ The following picture shows the amount of the received counter values in the Sim
 <img src='https://kth-gisoo.googlecode.com/svn/trunk/images/samples/dacwriter/DACWriter_CoojaPlatform.png'>
 <p>
 
+<a name="example_serialcomm">&nbsp;</a>
 ###  Serial Communication
 More over to the ADC and DAC, GISOO also support the serial Communication between Simulink and Cooja. The designed procedure in GISOO can provide two types of serial communication in its scenarios.
 
