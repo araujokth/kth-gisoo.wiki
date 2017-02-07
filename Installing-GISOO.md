@@ -20,7 +20,8 @@ Finally, you can download Contiki from GIT, to a local folder in your system, is
 Now you have Contiki and COOJA in your computer.
 
 ### COOJA installation for Windows
-The installation procedure for COOJA on Windows can be divided into five steps: 
+The installation procedure for COOJA on Windows can be divided into five steps:
+ 
 1. Installing Java Runtime Environment (JRE) and JDK 
 2. Installing Ant 
 3. Installing Cygwin and path environment configuration 
