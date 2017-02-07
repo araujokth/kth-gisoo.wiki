@@ -40,7 +40,7 @@ The build tool Ant, which is a java library and command-line tool, is needed for
 
 #### Installing Cygwin and path environmental configuration
 
-This tool is needed for running COOJA on Windows and can be downloaded from here. By using the setup.exe, Cygwin installation will be started. The recommended path for Cygwin is _C:\cygwin_. In the step of selecting packages, it is required to change the installation status of the package named “Devel” to “install”, since it will not be installed by default. The rest of the packages you can leave them as default. Of course, if you have some spare time, you can always install all Cygwin packages.
+This tool is needed for running COOJA on Windows and can be downloaded from [here](https://cygwin.com/install.html). By using the setup.exe, Cygwin installation will be started. The recommended path for Cygwin is _C:\cygwin_. In the step of selecting packages, it is required to change the installation status of the package named “Devel” to “install”, since it will not be installed by default. The rest of the packages you can leave them as default. Of course, if you have some spare time, you can always install all Cygwin packages.
 
 After installation, the Cygwin binaries path should be added to the PATH environmental variable which can be done by running Cygwin and issuing the following command:
 
