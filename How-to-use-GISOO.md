@@ -163,7 +163,7 @@ The aim of this scenario is to create such a system which can stabilize the wate
 
 * Actuator Node: Another node is connected to the pump motor using the DAC. This node receives the control signal from the controller and applies this voltage to the pump in the tank setup.
 
-For this sample, you can download the prepared codes for these motes from [[here]].
+For this sample, you can download the prepared codes for these motes from [here](/araujokth/kth-gisoo/tree/master/files/examples/water_tanks_simple_scenario).
 
 ![WaterTanksSystem.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/WaterTanksSystem.png)
 
@@ -191,7 +191,7 @@ In the next step, you have to create a Simulink model, add a GSE block and add t
 
 In order to create a model of the plant we can use the "Discrete State-Space(Plant)". For this aim we can write a MATLAB script and add it to the "initFcn" of callbacks in the Model properties.
 
-The required MATLAB script (Simulink model) for this experiment can be downloaded from [[here]].
+The required MATLAB script (Simulink model) for this experiment can be downloaded from [here](/araujokth/kth-gisoo/tree/master/files/examples/water_tanks_simple_scenario/SimulinkModel).
 
 ![SimpleTanks_Simulink.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/SimpleTanks_Simulink.png)
 
@@ -203,4 +203,4 @@ Although you can save all data from Simulink or COOJA for further analyzes, you 
 
 ![ActuationVslues.png](/araujokth/kth-gisoo/blob/master/images/how_to_use_GISOO/helloworld/ActuationVslues.png)
 
-You can download all of the required codes (node codes, plant script, and Simulink model) from [[here]]. Then you just need to create the COOJA simulation and run the simulation!
+You can download all of the required codes (node codes, plant script, and Simulink model) from [here](/araujokth/kth-gisoo/tree/master/files/examples/water_tanks_simple_scenario). Then you just need to create the COOJA simulation and run the simulation!
