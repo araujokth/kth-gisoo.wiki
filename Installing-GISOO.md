@@ -70,17 +70,17 @@ In order to test COOJA, we recommend you to go to the Contiki page [here](http:/
 
 After verifying the COOJA installation, you are now ready to add GISOO plugin to COOJA. First, you have to add the "GISOO-Simulink plug-in" which can be downloaded from here to the Cooja. For this aim you have to do three steps: 
 
-1. After Downloading the "GISOO-Simulink plug-in" folder, you have to place it on the following path:
+* After Downloading the "GISOO-Simulink plug-in" folder, you have to place it on the following path:
 
 `YOUR_CONTIKI_FOLDER/tools/cooja/apps`
 
-2. In the second step you have to download our modified MSPSim.jar from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and then you should rename the file to the mspsim.jar and substitute this file with the one which exists in your contiki folder in this path:
+* In the second step you have to download our modified MSPSim.jar from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and then you should rename the file to the mspsim.jar and substitute this file with the one which exists in your contiki folder in this path:
 
 `YOUR_CONTIKI_FOLDER/tools/mspsim`
 
 (This mspsim.jar has been modified to support the DAC communication, also some modification in the cc2420 driver has been done to support 15.4 protocol but if you are not using this protocol you can download this [mspsim.jar](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) which has only modified to support the DAC but with original cc2420 driver and has been tested with Contiki 2.6).
 
-3. In the third step you have to modify the build file in the Cooja folder and add
+* In the third step you have to modify the build file in the Cooja folder and add
 
 `<ant antfile="build.xml" dir="apps/GISOO_Simulink_Plugin" target="jar" inheritAll="false"/> `
 
