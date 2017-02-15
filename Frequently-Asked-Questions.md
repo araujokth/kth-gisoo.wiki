@@ -22,9 +22,9 @@ Then, you can go and modify the drivers you need to modify. For example, the CC2
 
 Do your required modification in the file then open a terminal inside the main folder of MSPsim and type `ant jar` this command will compile the new code and create a mspsim.jar file. Copy the .jar file and place it in the following folder `YOUR_CONTIKI_FOLDER/tools/mspsim`. Then just run COOJA again to test your new driver! You can fined our mspsim with the new cc2420 driver in [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) this new driver can support 15.4 radio protocol as well.
 
-If you are interested to see the original code for mspsim you can find it by following this commands but you should consider that the original mspsim is not proper to be used in GISOO since it doesn't support the DAC communication.
+If you are interested to see the original code for mspsim you can find it by following this commands `cd ~ cd local/src git clone https://github.com/mspsim/mspsim` but you should consider that the original mspsim is not proper to be used in GISOO since it doesn't support the DAC communication.
 
-`cd ~ cd local/src git clone https://github.com/mspsim/mspsim`
+
 
 ### What if there is a driver in MSPsim that is incomplete, incorrect or missing?
 
