@@ -116,11 +116,19 @@ to the following part (it has already been added in the following lines):
 <ant antfile="build.xml" dir="apps/GISOO_Simulink_Plugin" target="clean" inheritAll="false"/> 
 </target>
 ```
+
+#### Enabling the GISOO plugin in Cooja
+* Start Cooja Simulator
+* In Cooja, **Settings > External Tools Path...**
+* Scroll down to **DEFAULT_PROJECTDIRS**, this field is used to specify paths to all plugins in Cooja simulator. Here you have to append the path of the GISOO plugin.
+* Go to the end of this field and insert `;` and add the plugin path `[CONTIKI_DIR]/tools/cooja/apps/GISOO_Simulink_Plugin`
+* Click save, close Cooja and start it again
+
 ## Simulink
 
 [Simulink](http://www.mathworks.se/products/simulink/) is the most widely used tool for simulation and model-based control design by Mathworks. Simulink is part of MATLAB and you will have to have a valid MATLAB license to be able to use it.
 
-Note that to be able to run GISOO, you **must** have Simulink installed on your machine.(The Matlb version should not be older than 2013)
+Note that to be able to run GISOO, you **must** have Simulink installed on your machine.(The Matlab version should not be older than 2013)
 
 ### Adding GISOO Simulink Library to Simulink
 
