@@ -15,7 +15,7 @@ This example, explains the ADC communication procedure in GISOO. For this exampl
 `make telosb install`
 
 More explanation about TinyOS and its commands can be found in the [TinyOS tutorials](http://tinyos.stanford.edu/tinyos-wiki/index.php/TinyOS_Tutorials). This code will read the ADC values of ADC0 and ADC1 in the mote every 200 ms and whenever a ADC data is received, the three least significant bits in the value  of ADC0 are displayed by the motes' LEDs.
-After compiling the ADCReader code, you should run a new simulation in Cooja and create a new mote in that simulation environment by using the main.exe file of ADCReader which will be created in the build folder after its compilation. More details about adding mote in Cooja has been explained [here](/araujokth/kth-gisoo/wiki/#wiki-How-to-use-GISOO). Finally you should activated the "GISOO-Simulink plugin" for the created mote.
+After compiling the ADCReader code, you should run a new simulation in Cooja and create a new mote in that simulation environment by using the main.exe file of ADCReader which will be created in the build folder after its compilation. More details about adding mote in Cooja has been explained [[here]]. Finally you should activated the "GISOO-Simulink plugin" for the created mote.
 In the next step you have to download the Simulink model and then GISOO simulation is ready. This Simulink model will generate different values by using the sin function, to be read as the ADC value bye the mote. The following figure shows the simulation environment in the Cooja and Simulink.
 
 ![ADCReader.png](/araujokth/kth-gisoo/blob/master/images/samples/adcreader/ADCReader.png)
