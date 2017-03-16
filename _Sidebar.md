@@ -1,5 +1,5 @@
 # Table Of Contents
-* [[Introduction to GISOO]]
+* [[Home]]
 * [[Installing GISOO]]
 * [[How to use GISOO]]
 * [[Examples tutorial]]
