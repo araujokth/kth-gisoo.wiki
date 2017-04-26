@@ -132,4 +132,4 @@ Note that to be able to run GISOO, you **must** have Simulink installed on your 
 
 ### Adding GISOO Simulink Library to Simulink
 
-You need to download the GISOO Simulink Library folder from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and add it to you MATLAB path variable. This is done by opening "File/Set path" in MATLAB.
+You need to download the GISOO Simulink Library folder (GISOOSimulinkLib) from [here](/araujokth/kth-gisoo/tree/master/files/gisoo_installation_files) and add it to you MATLAB path variable. This is done by opening "File/Set path" in MATLAB.
