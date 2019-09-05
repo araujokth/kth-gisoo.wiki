@@ -5,6 +5,8 @@ Since GISOO is an integration of COOJA and Simulink, you need to install COOJA a
 
 GISOO works in both Linux and Windows machines and so, we provide installation procedures for both OSs.
 
+We have only tested the installation in Ubuntu 14.04, Windows 7, Contiki 2.6 and Matlab 2013.
+
 ## COOJA
 
 COOJA is a mote emulator which has been developed for Contiki OS but also supports TinyOS applications. It can simulate motes using actual compiled and executable code Contiki OS or TinyOS code. The following section explains the COOJA installation procedure.
